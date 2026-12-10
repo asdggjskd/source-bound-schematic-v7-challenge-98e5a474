@@ -258,7 +258,9 @@ def run(args):
             return result
         graph["case_dir"] = str(case_path.parent)
         names = caseio.requested_filenames(contract, graph)
-        protected_paths = {case_path.resolve(), task_path.resolve()}
+        protected_paths = {case_path.resolve()}
+        if task_path is not None:
+            protected_paths.add(task_path.resolve())
         if args.graph:
             protected_paths.add(Path(args.graph).resolve())
         protected_paths.update(Path(file["path"]).resolve() for file in manifest.get("files", []) if file.get("path"))
